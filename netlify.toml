@@ -1,5 +1,5 @@
 [build]
-  command = "node scripts/seo.js"
+  command = ""
   publish = "site"
   functions = "netlify/functions"
 
