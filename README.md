@@ -60,5 +60,4 @@ In Netlify open your project > Forms > Enable form detection, then deploy again.
 - Cart and "my orders" are stored per browser. Customers should keep their order link.
 
 ## Adding a new category (e.g. Birthday)
-In `catalog.js` add products with `cat:'birthday'` and `heading:'Happy Birthday'`, then set `live:true` on that category. Also change the preset `MESSAGES`, which are Christmas wishes, and the "Customize" page wording.
-<!-- deploy trigger -->
+In `catalog.js` add products with `cat:'birthday'` and `heading:'Happy Birthday'`, then set `live:true` on that category. Also change the preset `MESSAGES`, which are Christmas wishes, and the "Customise" page wording.
