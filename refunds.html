@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Refunds and cancellation | Snowlight Cards</title>
+<meta name="description" content="Refunds and cancellation for Snowlight Cards digital greeting cards.">
+<meta property="og:title" content="Refunds and cancellation | Snowlight Cards">
+<meta property="og:description" content="Refunds and cancellation for Snowlight Cards digital greeting cards.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="prose"><h1>Refunds and cancellation</h1><p>Last updated: 13 December 2026. This website is run by <span id="who">Snowlight Cards</span>.</p><p>Cards are digital and personalised, so they cannot be returned once delivered.</p>
+<h2>When we refund</h2><p>If you were charged and could not get your card, were charged twice, or the card was faulty, contact us within 7 days with your payment ID. Approved refunds go back to the original payment method, usually within 5 to 7 working days.</p>
+<h2>Cancellation</h2><p>Delivery is immediate, so an order cannot be cancelled after payment. A wrong name typed by the buyer is not a fault, so please check the preview.</p><h2>Contact</h2><p id="reach"></p></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const s=SITE;$('who').textContent=s.businessName||'Snowlight Cards';
+$('reach').innerHTML=(s.email?'Email '+esc(s.email)+' or use':'Use')+' the <a href="index.html#contact">contact form</a>.'+(s.address?' Address: '+esc(s.address):'');
+</script>
+</body>
+</html>

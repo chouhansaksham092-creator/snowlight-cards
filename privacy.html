@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Privacy policy | Snowlight Cards</title>
+<meta name="description" content="Privacy policy for Snowlight Cards digital greeting cards.">
+<meta property="og:title" content="Privacy policy | Snowlight Cards">
+<meta property="og:description" content="Privacy policy for Snowlight Cards digital greeting cards.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="prose"><h1>Privacy policy</h1><p>Last updated: 13 December 2026. This website is run by <span id="who">Snowlight Cards</span>.</p><h2>What we process</h2><p>The names and message on a card are sent to Razorpay with your order so that the card can be delivered. Messages sent through the contact form are stored by Netlify, our host.</p>
+<h2>Payments</h2><p>Razorpay collects your payment and contact details under its own privacy policy. We do not collect or store card, UPI or bank details.</p>
+<h2>Your device</h2><p>Your cart and order links are kept in your browser storage. We add no advertising or tracking cookies. Fonts load from Google Fonts.</p><h2>Contact</h2><p id="reach"></p></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const s=SITE;$('who').textContent=s.businessName||'Snowlight Cards';
+$('reach').innerHTML=(s.email?'Email '+esc(s.email)+' or use':'Use')+' the <a href="index.html#contact">contact form</a>.'+(s.address?' Address: '+esc(s.address):'');
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>A card for you | Snowlight Cards</title>
+<meta name="description" content="Someone sent you a personalised greeting card.">
+<meta property="og:title" content="A card for you | Snowlight Cards">
+<meta property="og:description" content="Someone sent you a personalised greeting card.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div id="view"><p class="row">Opening your card…</p></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+(async()=>{const r=await api('get-order',{token:new URLSearchParams(location.hash.slice(1)).get('v')});
+if(!r.items){$('view').innerHTML='<p class="row">This card could not be opened. Ask the sender for the link again.</p><p class="row"><button class="btn" onclick="location.reload()">Try again</button></p>';return}
+$('view').innerHTML='<div class="card" id="card"></div><p class="row" style="margin-top:24px"><button class="btn red music">Play music</button><a class="btn solid" href="shop.html">Make your own card</a></p>';
+drawCard($('card'),r.items[0],false)})()
+</script>
+</body>
+</html>

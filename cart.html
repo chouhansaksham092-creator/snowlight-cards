@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your cart | Snowlight Cards</title>
+<meta name="description" content="Review your personalised cards before checkout.">
+<meta property="og:title" content="Your cart | Snowlight Cards">
+<meta property="og:description" content="Review your personalised cards before checkout.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="head"><h1>Your cart</h1></div><div id="list"></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+function render(){const list=cart.items();
+if(!list.length){$('list').innerHTML='<p class="row">Your cart is empty.</p><p class="row"><a class="btn solid" href="shop.html">Browse cards</a></p>';return}
+const ok=list.every(complete),total=list.reduce((n,i)=>n+find(i.p).price,0);
+$('list').innerHTML=list.map(i=>`<div class="line"><div><strong>${find(i.p).name}</strong><br>${complete(i)?`To ${esc(i.t)}, from ${esc(i.f)}`:'Names are missing'}</div>
+<div class="actions"><span class="price">${inr(find(i.p).price)}</span><a class="btn" href="customize.html#edit=${i.id}">${complete(i)?'Edit':'Add names'}</a><button class="btn" data-remove="${i.id}">Remove</button></div></div>`).join('')+
+`<div class="panel" style="margin-top:20px"><h2>Order summary</h2><p>${list.length} digital card(s)</p><p class="total"><span>Total</span><span>${inr(total)}</span></p>
+${ok?'<a class="btn solid" href="checkout.html">Proceed to checkout</a>':'<p class="note">Add names to every card to continue.</p>'}<a href="shop.html">Add another card</a></div>`}
+$('list').addEventListener('click',e=>{const id=e.target.dataset.remove;if(id){cart.save(cart.items().filter(i=>i.id!==id));render()}});
+addEventListener('storage',render);render();
+</script>
+</body>
+</html>

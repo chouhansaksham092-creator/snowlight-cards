@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Checkout | Snowlight Cards</title>
+<meta name="description" content="Secure checkout with Razorpay.">
+<meta property="og:title" content="Checkout | Snowlight Cards">
+<meta property="og:description" content="Secure checkout with Razorpay.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="head"><h1>Checkout</h1></div><div class="panel" style="max-width:620px;margin:auto"><div id="mode"></div><div id="summary"></div>
+<label><span><input type="checkbox" id="agree">I checked the names, and I accept the <a href="terms.html" target="_blank">terms</a> and <a href="refunds.html" target="_blank">refund policy</a>.</span></label>
+<button class="btn solid" id="pay" disabled>Pay securely</button>
+<p>Payment details are entered in Razorpay's window. This website never sees or stores them.</p>
+<button class="btn" id="recover" hidden>Check my last payment</button>
+<p id="status" role="status"></p><p><a href="cart.html">Back to cart</a></p></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const buy=new URLSearchParams(location.search).has('buy');
+const items=(buy?[store.get('buynow',null)].filter(Boolean):cart.items()).filter(i=>find(i.p));
+const total=items.reduce((n,i)=>n+find(i.p).price,0),good=items.length&&items.every(complete);
+const say=t=>$('status').textContent=t;
+let ready=false,busy=false;
+$('summary').innerHTML=good?items.map(i=>`<div class="line"><div>${find(i.p).name}<br>To ${esc(i.t)}, from ${esc(i.f)}<br><small>${esc(message(i))}</small></div><span class="price">${inr(find(i.p).price)}</span></div>`).join('')+`<p class="total"><span>Total</span><span>${inr(total)}</span></p>`:'<p class="note">Nothing is ready to pay for. <a href="cart.html">Check your cart</a>.</p>';
+const sync=()=>$('pay').disabled=!(ready&&good&&$('agree').checked&&!busy);
+$('agree').onchange=sync;
+$('recover').hidden=!store.get('pending',null);
+api('create-order').then(r=>{ready=!!r.ready;
+  if(!ready)$('mode').innerHTML='<p class="note">Online payment is not switched on yet, so orders cannot be placed. You have not been charged.</p>';
+  else if(r.test)$('mode').innerHTML='<p class="note">Test mode: no real money is taken.</p>';sync()});
+function done(token){const p=store.get('pending',{}),ids=p.ids||[];cart.save(cart.items().filter(i=>!ids.includes(i.id)));
+  store.set('orders',[{token,date:new Date().toLocaleDateString('en-IN')},...store.get('orders',[])].slice(0,20));store.set('pending',null);location.href='order.html#t='+token}
+async function confirm_(body){say('Verifying your payment…');const r=await api('confirm-payment',body);
+  if(r.token)return done(r.token);
+  $('recover').hidden=false;busy=false;sync();
+  say(r.status===202?'No captured payment found yet. If money was debited, wait a minute and press "Check my last payment".':'We could not verify the payment right now. Do not pay again. Press "Check my last payment" in a minute.')}
+const loadRazorpay=()=>window.Razorpay?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=()=>{s.remove();no()};document.head.append(s)});
+$('pay').onclick=async()=>{busy=true;sync();say('Opening secure payment…');
+  try{await loadRazorpay()}catch(e){busy=false;sync();return say('Could not load Razorpay. Check your connection.')}
+  const o=await api('create-order',{items});
+  if(!o.orderId){busy=false;sync();return say(o.error==='too_long'?'Please shorten your custom message.':'Could not start the payment. You have not been charged.')}
+  store.set('pending',{orderId:o.orderId,claim:o.claim,ids:items.map(i=>i.id)});
+  const rz=new Razorpay({key:o.key,order_id:o.orderId,amount:o.amount,currency:'INR',name:'Snowlight Cards',description:items.length+' digital card(s)',theme:{color:'#111f49'},
+    handler:r=>confirm_({orderId:r.razorpay_order_id,paymentId:r.razorpay_payment_id,signature:r.razorpay_signature}),
+    modal:{ondismiss:()=>{busy=false;sync();$('recover').hidden=false;say('Payment window closed.')}}});
+  rz.on('payment.failed',()=>say('The payment failed. You can try again.'));rz.open()};
+$('recover').onclick=()=>{const p=store.get('pending',null);if(p)confirm_({orderId:p.orderId,claim:p.claim})};
+</script>
+</body>
+</html>

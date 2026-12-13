@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Customize your card | Snowlight Cards</title>
+<meta name="description" content="Add names and a message and watch your Christmas card update live.">
+<meta property="og:title" content="Customize your card | Snowlight Cards">
+<meta property="og:description" content="Add names and a message and watch your Christmas card update live.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="head"><h1>Create your card</h1><p>The preview updates as you type. The watermark is removed after payment.</p></div><div class="studio"><form class="panel" id="f">
+<label for="p">Design<select id="p"></select></label>
+<label for="to">To<input id="to" maxlength="30" placeholder="Their name" autocomplete="off"></label>
+<label for="from">From<input id="from" maxlength="30" placeholder="Your name" autocomplete="off"></label>
+<label for="m">Message<select id="m"></select></label>
+<label for="c" id="cbox" hidden>Your message<textarea id="c" rows="3" maxlength="120"></textarea></label>
+<p class="price" id="price"></p>
+<div class="actions"><button type="button" class="btn solid" id="add">Add to Cart</button><button type="button" class="btn red" id="buy">Buy Now</button></div>
+<div class="actions"><button type="button" class="btn music">Play music</button><button type="button" class="btn" id="dl">Download preview</button><button type="button" class="btn" id="sh">Share preview</button><button type="button" class="btn" id="reset">Reset</button></div>
+<p id="status" role="status"></p><p><a href="cart.html">Go to cart</a></p></form><div class="card" id="card"></div></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+PRODUCTS.forEach(p=>$('p').add(new Option(p.name,p.id)));
+['Joy and cake','Peace and warmth','Thank you','Write my own'].forEach((n,i)=>$('m').add(new Option(n,i)));
+let edit='',buying=false;
+const say=t=>$('status').textContent=t;
+const item=()=>({p:$('p').value,t:$('to').value.trim(),f:$('from').value.trim(),m:+$('m').value,c:+$('m').value===3?$('c').value.trim():''});
+function show(){const i=item(),p=find(i.p);$('cbox').hidden=i.m!==3;$('price').textContent=inr(p.price);drawCard($('card'),i,true);say('')}
+function link(){const i=item(),q=new URLSearchParams({p:i.p,to:i.t,from:i.f,m:i.m});if(i.c)q.set('c',i.c);if(edit)q.set('edit',edit);history.replaceState(null,'','#'+q)}
+function load(){const q=new URLSearchParams(location.hash.slice(1));edit=q.get('edit')||'';buying=!!q.get('buy');
+  const s=cart.items().find(i=>i.id===edit)||{p:q.get('p'),t:q.get('to'),f:q.get('from'),m:q.get('m'),c:q.get('c')};
+  if(s.id!==edit)edit='';
+  $('p').value=find(s.p)?s.p:'classic';$('to').value=(s.t||'').slice(0,30);$('from').value=(s.f||'').slice(0,30);$('m').value=[0,1,2,3].includes(+s.m)?+s.m:0;$('c').value=(s.c||'').slice(0,120);
+  $('add').textContent=edit?'Save changes':'Add to Cart';show();if(buying)say('Add both names, then press Buy Now.')}
+function valid(){const i=item();if(!complete(i)){say(i.t&&i.f?'Write your message first.':'Please fill in both To and From names.');return null}return i}
+$('f').addEventListener('input',()=>{show();link()});$('f').addEventListener('submit',e=>e.preventDefault());
+$('add').onclick=()=>{const i=valid();if(!i)return;
+  if(edit){const ok=cart.save(cart.items().map(x=>x.id===edit?{id:edit,...i}:x));say(ok?'Changes saved to your cart.':'Your browser blocked saving.')}
+  else say(cart.add(i)||'Added to cart.')};
+$('buy').onclick=()=>{const i=valid();if(!i)return;if(!store.set('buynow',{id:'buynow',...i}))return say('Your browser is blocking storage, so checkout cannot start.');location.href='checkout.html?buy=1'};
+$('dl').onclick=async()=>{say('Preparing image…');try{save(await cardPng(item(),true),'snowlight-preview.png');say('Preview downloaded (watermarked).')}catch(e){say('Could not create the image in this browser.')}};
+$('sh').onclick=()=>{link();share({title:'My Christmas card preview',url:location.href},say)};
+$('reset').onclick=()=>{$('f').reset();edit='';history.replaceState(null,'',location.pathname);load()};
+addEventListener('hashchange',load);load();
+</script>
+</body>
+</html>

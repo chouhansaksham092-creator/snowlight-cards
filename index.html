@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Snowlight Cards | Personalised digital Christmas cards</title>
+<meta name="description" content="Create personalised animated Christmas greeting cards with names, snow, lights and music. Digital download and sharing.">
+<meta property="og:title" content="Snowlight Cards | Personalised digital Christmas cards">
+<meta property="og:description" content="Create personalised animated Christmas greeting cards with names, snow, lights and music. Digital download and sharing.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"OnlineStore","name":"Snowlight Cards","description":"Personalised digital greeting cards"}</script>
+</head>
+<body>
+<main>
+<section class="hero" id="home" style="padding:0">
+<div class="wire" id="wire" aria-hidden="true"></div><canvas class="snow" aria-hidden="true"></canvas>
+<svg class="land" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#0c2b24" d="M0 90 40 30 80 90 120 50 165 100 230 40 270 100 750 100 800 35 845 95 890 55 930 100 970 25 1000 70V150H0Z"/><path fill="#dfe8ff" d="M0 110Q200 70 420 118T1000 100V150H0Z"/><path fill="#081230" d="M0 140Q260 110 520 142T1000 132V150H0Z"/></svg>
+<div class="wrap"><h1>Send a Christmas wish <em>with their name on it</em></h1>
+<p>Personalised animated greeting cards with falling snow, glowing lights and music. Delivered digitally.</p>
+<div class="row"><a class="btn solid" href="customize.html">Create Your Card</a><a class="btn" href="shop.html">Browse cards</a></div></div></section>
+<section id="about"><div class="wrap"><div class="head"><h2>About us</h2><p>Snowlight Cards makes digital greetings that feel personal. Choose a design, write both names and share a card made for one person.</p></div></div></section>
+<section class="alt" id="why"><div class="wrap"><div class="head"><h2>Why choose us</h2></div><div class="cards">
+<div class="box"><h3>Preview before you pay</h3><p>See your names on the card while you type.</p></div><div class="box"><h3>Ready in minutes</h3><p>Digital delivery, with no printing or shipping wait.</p></div><div class="box"><h3>Safe payments</h3><p>Payment details are entered with Razorpay, not on this website.</p></div><div class="box"><h3>Made for phones</h3><p>Create, download and share from any screen.</p></div>
+</div></div></section>
+<section id="how"><div class="wrap"><div class="head"><h2>How it works</h2></div><ol class="cards">
+<li class="box"><span class="num">1</span><h3>Choose a card</h3><p>Pick a design from the collection.</p></li>
+<li class="box"><span class="num">2</span><h3>Personalise</h3><p>Add To and From names and a message.</p></li>
+<li class="box"><span class="num">3</span><h3>Pay securely</h3><p>Check out with Razorpay. The payment is verified before anything is unlocked.</p></li>
+<li class="box"><span class="num">4</span><h3>Download and share</h3><p>Get the clean card and send it yourself.</p></li></ol></div></section>
+<section class="alt" id="featured"><div class="wrap"><div class="head"><h2>Featured cards</h2></div><div class="cards" id="feat"></div><p class="row" style="margin-top:28px"><a class="btn" href="shop.html">See all cards</a></p></div></section>
+<section id="faq"><div class="wrap"><div class="head"><h2>Questions and answers</h2></div><details><summary>What do I receive after buying?</summary><p>A personalised card you can download as a PNG image or an animated web page with music, plus a link to share it.</p></details><details><summary>Is anything posted to my home?</summary><p>No. These are digital cards only. Nothing is printed or shipped.</p></details><details><summary>Do you send the card to my friend?</summary><p>No. You get the card and share it yourself on WhatsApp, email or any app.</p></details><details><summary>How do I pay?</summary><p>Through Razorpay checkout, when payments are switched on. Card, UPI and bank details are entered with Razorpay, never on our pages.</p></details><details><summary>Can I see the card before paying?</summary><p>Yes. The live preview and the free image download show your card with a PREVIEW watermark.</p></details><details><summary>I paid but closed the page. What now?</summary><p>Open the checkout page on the same device and press "Check my last payment". You can also contact us with your Razorpay payment ID.</p></details><details><summary>Which music is used?</summary><p>Jingle Bells by James Lord Pierpont (1857), in the public domain, played by your browser.</p></details></div></section>
+<section class="alt" id="contact"><div class="wrap"><div class="head"><h2>Contact us</h2><p>Questions about an order? Include your payment ID.</p></div>
+<form class="panel" name="contact" method="POST" action="/thanks.html" data-netlify="true" netlify-honeypot="website" style="max-width:560px;margin:auto">
+<input type="hidden" name="form-name" value="contact"><p class="hp"><label>Leave empty<input name="website" tabindex="-1"></label></p>
+<label for="cn">Your name<input id="cn" name="name" required maxlength="60"></label>
+<label for="ce">Your email<input id="ce" type="email" name="email" required maxlength="100"></label>
+<label for="cm">Message<textarea id="cm" name="message" rows="4" required maxlength="1500"></textarea></label>
+<button class="btn solid" type="submit">Send message</button></form></div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+// old shared links (#to-A--from-B--dN) open in the customizer
+const old=location.hash.match(/^#to-(.*?)--from-(.*?)(?:--d(\d))?$/);
+if(old){const ids=['classic','snowfall','golden','wreath','lights','star'];location.replace('customize.html#'+new URLSearchParams({p:ids[old[3]]||'classic',to:old[1].replace(/-/g,' '),from:old[2].replace(/-/g,' ')}))}
+$('feat').innerHTML=['classic','santa','luxury','frozen'].map(i=>productCard(find(i))).join('');
+for(let i=0;i<14;i++)$('wire').insertAdjacentHTML('beforeend',`<i style="--c:${['#ff4d5e','#ffd166','#5ec8ff','#54d98c'][i%4]};--d:${(i%3)*.5}s"></i>`);
+</script>
+</body>
+</html>

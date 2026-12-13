@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Card categories | Snowlight Cards</title>
+<meta name="description" content="Christmas cards today, with birthday, anniversary, New Year, Valentine and wedding collections planned.">
+<meta property="og:title" content="Card categories | Snowlight Cards">
+<meta property="og:description" content="Christmas cards today, with birthday, anniversary, New Year, Valentine and wedding collections planned.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="head"><h1>Categories</h1><p>Christmas is open now. Other collections are planned.</p></div><div class="cards" id="list"></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+$('list').innerHTML=CATEGORIES.map(c=>`<div class="box"><h3>${c.name}</h3><p>${c.live?'Available now':'Coming soon'}</p><a class="btn" href="shop.html?cat=${c.id}">${c.live?'Shop now':'View'}</a></div>`).join('')
+</script>
+</body>
+</html>

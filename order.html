@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Your order | Snowlight Cards</title>
+<meta name="description" content="Download and share your purchased cards.">
+<meta property="og:title" content="Your order | Snowlight Cards">
+<meta property="og:description" content="Download and share your purchased cards.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<meta name="robots" content="noindex">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div id="view"><p class="row">Checking your order…</p></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+async function load(){const token=new URLSearchParams(location.hash.slice(1)).get('t'),v=$('view');
+if(!token){const o=store.get('orders',[]);v.innerHTML='<div class="head"><h1>Your orders</h1><p>'+(o.length?'Orders made on this device.':'No orders on this device yet.')+'</p></div>'+o.map((x,n)=>`<p class="row"><a class="btn" href="#t=${esc(x.token)}">Order ${o.length-n}, ${esc(x.date)}</a></p>`).join('')+'<p class="row"><a class="btn solid" href="shop.html">Browse cards</a></p>';return}
+const r=await api('get-order',{token});
+if(!r.items){v.innerHTML=`<div class="head"><h1>Order not available</h1><p>${r.error==='bad_link'?'This order link is not valid.':r.error==='not_paid'?'This payment is not complete or was refunded.':'We could not check the order right now. Please try again.'}</p></div><p class="row"><button class="btn" id="again">Try again</button><a class="btn" href="index.html#contact">Contact us</a></p>`;$('again').onclick=load;return}
+v.innerHTML=`<div class="head"><h1>Order confirmed</h1><p>Paid ${inr(r.amount/100)}. Order ID ${esc(r.orderId)}<br>Payment ID ${esc(r.paymentId)}</p><p>Keep the link to this page. Anyone who has it can open your order.</p><p class="row"><button class="btn" id="keep">Copy order link</button></p><p id="status" role="status"></p></div><div class="cards" id="list"></div>`;
+const say=t=>$('status').textContent=t;
+$('keep').onclick=()=>navigator.clipboard.writeText(location.href).then(()=>say('Order link copied.'),()=>say('Copy the address from your browser bar.'));
+for(const item of r.items){const d=document.createElement('div');d.innerHTML='<div class="card"></div><div class="actions" style="justify-content:center;margin-top:20px"><button class="btn solid">Download image</button><button class="btn">Download animated card</button><button class="btn">Share image</button><button class="btn">Share card link</button><button class="btn red music">Play music</button></div>';
+  $('list').append(d);drawCard(d.firstChild,item,false);const b=d.querySelectorAll('button'),name='card-for-'+(item.t.replace(/[^\p{L}\p{N}]+/gu,'-')||'you');
+  const run=async f=>{try{say('Preparing…');await f();if($('status').textContent==='Preparing…')say('Done.')}catch(e){say('That did not work. Please try again.')}};
+  b[0].onclick=()=>run(async()=>save(await cardPng(item),name+'.png'));
+  b[1].onclick=()=>run(async()=>save(await animatedFile(item),name+'.html'));
+  b[2].onclick=()=>run(async()=>share({files:[new File([await cardPng(item)],name+'.png',{type:'image/png'})]},say));
+  b[3].onclick=()=>share({title:'A Christmas card for you',url:new URL('card.html#v='+item.view,location.href).href},say)}}
+addEventListener('hashchange',()=>location.reload());load();
+</script>
+</body>
+</html>

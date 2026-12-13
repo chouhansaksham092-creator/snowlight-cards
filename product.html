@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Card details | Snowlight Cards</title>
+<meta name="description" content="Details and price of a personalised digital Christmas card.">
+<meta property="og:title" content="Card details | Snowlight Cards">
+<meta property="og:description" content="Details and price of a personalised digital Christmas card.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="studio" id="view"></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const p=find(new URLSearchParams(location.search).get('p'));
+if(!p)$('view').innerHTML='<div><h1>Card not found</h1><p><a href="shop.html">See all cards</a></p></div>';
+else{document.title=p.name+' | Snowlight Cards';document.querySelector('meta[name=description]').content=p.desc+' Personalised digital card, '+inr(p.price)+'.';
+$('view').innerHTML=`<div class="panel"><h1>${p.name}</h1><p>${p.desc}</p><p class="price">${inr(p.price)}</p>
+<p><strong>You receive</strong><br>A PNG image (1080 × 1500), an animated web page with music, and a private share link.<br>Digital only. Nothing is shipped.</p>
+<div class="actions"><a class="btn solid" href="customize.html#p=${p.id}">Customize</a><button class="btn" data-add="${p.id}">Add to Cart</button><a class="btn red" href="customize.html#p=${p.id}&buy=1">Buy Now</a></div>
+<p><a href="shop.html">Back to all cards</a></p></div><div class="card" id="card"></div>`;
+drawCard($('card'),{p:p.id,t:'',f:'',m:0},true)}
+</script>
+</body>
+</html>

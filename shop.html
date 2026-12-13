@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Christmas cards | Snowlight Cards</title>
+<meta name="description" content="Ten personalised digital Christmas card designs with prices in INR.">
+<meta property="og:title" content="Christmas cards | Snowlight Cards">
+<meta property="og:description" content="Ten personalised digital Christmas card designs with prices in INR.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#081230">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Playfair+Display:wght@600;700&family=Mukta:wght@400;600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<main>
+<section class="page"><div class="wrap">
+<div class="head"><h1 id="title">Christmas cards</h1><p id="sub">Prices are per personalised card.</p></div><div class="cards" id="list"></div>
+</div></section>
+</main>
+<script src="assets/config.js"></script>
+<script src="assets/catalog.js"></script>
+<script src="assets/app.js"></script>
+<script>
+const c=CATEGORIES.find(x=>x.id===new URLSearchParams(location.search).get('cat'))||CATEGORIES[0];
+const found=PRODUCTS.filter(p=>p.cat===c.id);$('title').textContent=c.name;
+if(found.length)$('list').innerHTML=found.map(productCard).join('');
+else{$('sub').textContent='These cards are not available yet.';$('list').innerHTML='<a class="btn solid" href="shop.html">See Christmas cards</a>'}
+</script>
+</body>
+</html>
