@@ -61,3 +61,4 @@ In Netlify open your project > Forms > Enable form detection, then deploy again.
 
 ## Adding a new category (e.g. Birthday)
 In `catalog.js` add products with `cat:'birthday'` and `heading:'Happy Birthday'`, then set `live:true` on that category. Also change the preset `MESSAGES`, which are Christmas wishes, and the "Customize" page wording.
+<!-- deploy trigger -->
