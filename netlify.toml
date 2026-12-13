@@ -1,6 +1,6 @@
 [build]
-  command = "node scripts/seo.js"
-  publish = "site"
+  command = ""
+  publish = "."
   functions = "netlify/functions"
 
 [build.environment]
